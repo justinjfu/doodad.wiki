@@ -93,6 +93,11 @@ doodad.mount.MountS3(
 ```
 The contents of this folder will by synced to `s3://<bucket_name>/doodad/<s3_log_prefix>/run_XXXXXXX/<s3_path>`
 
+To pull all results for an experiment, you can use the following aws-cli command:
+```
+aws-cli s3 sync s3://<bucket_name>/doodad/<s3_log_prefix> .
+```
+
 # Launching a job
 With the launch mode and mounts specified, we can now launch a python script using the `launch_python` function:
 
