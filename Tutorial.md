@@ -6,6 +6,7 @@
 5. [Example](#example)
 
 # Launch Modes
+The launch mode specified *where* to run a job.
 
 ## Local
 ```
@@ -61,7 +62,7 @@ Output files will be stored on S3 under the folder `s3://<bucket_name>/doodad/<s
 EC2 instance types can be found [here](https://aws.amazon.com/ec2/instance-types/) and spot prices [here](https://aws.amazon.com/ec2/spot/pricing/). Generally, the `c4` instances offer good performance, adequate memory, and good price.
 
 # Input and output data
-Input and output data is handled by mount objects.
+All input and output data is handled by mount objects.
 
 ```
 doodad.mount.MountLocal(
