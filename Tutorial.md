@@ -1,14 +1,19 @@
-Launch modes
-====
-Local
-----
+# Table of Contents
+1. [Launch Modes](#launch-modes)
+2. [Input and Output Data](#input-and-output-data)
+3. [Launching a job](#launching-a-job)
+4. [Script Arguments](#script-arguments)
+5. [Example](#example)
+
+# Launch Modes
+
+## Local
 ```
 doodad.mode.Local()
 ```
 This mode simply runs a script via command line using the default python command. It does not take in any arguments.
 
-Local Docker
-----
+## Local Docker
 ```
 doodad.mode.LocalDocker(
     image=[str:'ubuntu:16.04']
@@ -18,8 +23,7 @@ This mode launches scripts inside a local docker instance, using the specified d
 
 This mode is useful for local debugging before running over SSH or EC2.
 
-SSH (via Docker)
-----
+## SSH (via Docker)
 ```
 doodad.mode.SSHDocker(
     image=[str:'ubuntu:16.04']
@@ -37,8 +41,8 @@ credentials = doodad.ssh.SSHCredentials(
 )
 ```
 
-EC2 (via Docker)
-----
+## EC2 (via Docker)
+
 EC2 is supported via spot instances.
 
 The easiest way to set up EC2 is to use the `scripts/setup_ec2.py` file and use the `EC2AutoconfigDocker` constructor (Use the `EC2SpotDocker` class to customize AWS specific details):
@@ -56,8 +60,8 @@ Output files will be stored on S3 under the folder `s3://<bucket_name>/doodad/<s
 
 EC2 instance types can be found [here](https://aws.amazon.com/ec2/instance-types/) and spot prices [here](https://aws.amazon.com/ec2/spot/pricing/). Generally, the `c4` instances offer good performance, adequate memory, and good price.
 
-Input and output data
-====
+# Input and output data
+Input and output data is handled by mount objects.
 
 ```
 doodad.mount.MountLocal(
@@ -88,3 +92,46 @@ doodad.mount.MountS3(
 ```
 The contents of this folder will by synced to `s3://<bucket_name>/doodad/<s3_log_prefix>/run_XXXXXXX/<s3_path>`
 
+# Launching a job
+With the launch mode and mounts specified, we can now launch a python script using the `launch_python` function:
+
+```
+doodad.launch_tools.launch_python(
+    target=[str],
+    mode=[LaunchMode],
+    mount_points=[list(Mount)],
+    verbose=[bool:False],
+    args=[dict],
+)
+```
+The `target` argument should be an absolute filepath to the target script.
+`mount_points` should be a list of `Mount` objects.
+
+# Script Arguments
+Sometimes it is useful to pass arguments to a target script (i.e. hyperparameter settings).
+
+Within the python script, import the `doodad` library and use the `get_args` function:
+```
+import doodad
+doodad.get_args(<key_name>, <default_value>)
+
+# For example
+doodad.get_args('arg_name1', 2)
+```
+The default value will be used if a) the script was not launched via doodad, or b) if it was launched but the argument was not specified.
+
+Then, in the launch call, fill in the `args` with a dictionary:
+```
+doodad.launch_tools.launch_python(
+    target,
+    mode=mode,
+    mount_points=mounts,
+    args={
+        'arg_name1': arg_value,
+        'arg_name2': arg_value
+    }
+)
+```
+
+# Example
+Check out the [launch file](https://github.com/justinjfu/doodad/blob/master/examples/ec2_launch/ec2_launch_test.py) and the [target script](https://github.com/justinjfu/doodad/blob/master/examples/ec2_launch/app_main.py)
