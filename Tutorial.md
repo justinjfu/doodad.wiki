@@ -20,7 +20,7 @@ doodad.mode.LocalDocker(
     image=[str:'ubuntu:16.04']
 )
 ```
-This mode launches scripts inside a local docker instance, using the specified docker image. Docker must be installed on the *local* for this to work.
+This mode launches scripts inside a local docker instance, using the specified docker image. Docker must be installed on the *local* machine for this to work.
 
 This mode is useful for local debugging before running over SSH or EC2.
 
