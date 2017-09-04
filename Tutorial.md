@@ -6,7 +6,7 @@
 5. [Example](#example)
 
 # Launch Modes
-The launch mode specified *where* to run a job.
+The launch mode specifies *where* to run a job. There are currently 4 modes available.
 
 ## Local
 ```
