@@ -12,7 +12,7 @@ The launch mode specifies *where* to run a job. There are currently 4 modes avai
 ```
 doodad.mode.Local()
 ```
-This mode simply runs a script via command line using the default python command. It does not take in any arguments.
+This mode simply runs a script via command line using the default python command of your shell. It does not take in any arguments.
 
 ## Local Docker
 ```
@@ -57,7 +57,7 @@ doodad.mode.EC2AutoconfigDocker(
     terminate=[bool:True],  # Whether to terminate on finishing job
 )
 ```
-Output files will be stored on S3 under the folder `s3://<bucket_name>/doodad/<s3_log_prefix>/run_XXXXXXX`
+Output files will be stored on S3 under the folder `s3://<bucket_name>/doodad/logs/<s3_log_prefix>/run_XXXXXXX`
 
 EC2 instance types can be found [here](https://aws.amazon.com/ec2/instance-types/) and spot prices [here](https://aws.amazon.com/ec2/spot/pricing/). Generally, the `c4` instances offer good performance, adequate memory, and good price.
 
@@ -91,11 +91,11 @@ doodad.mount.MountS3(
     include_types=[tuple(str):('*.txt', '*.csv', '*.json', '*.gz', '*.tar', '*.log', '*.pkl')]
 )
 ```
-The contents of this folder will by synced to `s3://<bucket_name>/doodad/<s3_log_prefix>/run_XXXXXXX/<s3_path>`
+The contents of this folder will by synced to `s3://<bucket_name>/doodad/logs/<s3_log_prefix>/run_XXXXXXX/<s3_path>`
 
 To pull all results for an experiment, you can use the following aws-cli command:
 ```
-aws-cli s3 sync s3://<bucket_name>/doodad/<s3_log_prefix> .
+aws s3 sync s3://<bucket_name>/doodad/logs/<s3_log_prefix> .
 ```
 
 # Launching a job
@@ -141,3 +141,5 @@ doodad.launch_tools.launch_python(
 
 # Example
 Check out the [launch file](https://github.com/justinjfu/doodad/blob/master/examples/ec2_launch/ec2_launch_test.py) and the [target script](https://github.com/justinjfu/doodad/blob/master/examples/ec2_launch/app_main.py)
+
+This section will be expanded in the future
