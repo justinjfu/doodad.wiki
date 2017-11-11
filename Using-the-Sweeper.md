@@ -24,6 +24,9 @@ SWEEPER = DoodadSweeper(mounts=MOUNTS,
 
 For a more detailed explanation on "mount" objects, see the [tutorial](https://github.com/justinjfu/doodad/wiki/How-to-use-Doodad/) page.
 
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Note! ![#f03c15](https://placehold.it/15/f03c15/000000?text=+)  If running sweeps inside docker, persistent output files must be written to the `docker_output_dir` folder (in this case, '/data'). Otherwise, they will not by synced and you will not be able to access them once the job has finished.
+
+
 That's it! Now we can start running jobs. If you want to use EC2, make sure you run the setup script first (see the [tutorial](https://github.com/justinjfu/doodad/wiki/How-to-use-Doodad/)).
 
 # Running sweeps locally
@@ -59,7 +62,7 @@ Your output should look similar to:
 2 b
 ```
 
-# Running sweeps on EC2
+# Running sweeps on docker (EC2)
 
 Before trying to launch an ec2 job, it is helpful to test your configuration locally through docker.
 ```python
