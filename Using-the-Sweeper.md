@@ -63,7 +63,7 @@ Your output should look similar to:
 ```
 
 # Running sweeps on docker (EC2)
-If you want to use EC2, make sure you run the setup script first (see the [tutorial](https://github.com/justinjfu/doodad/wiki/How-to-use-Doodad/)).
+If you want to use EC2, make sure you run the setup script first (see the [tutorial](https://github.com/justinjfu/doodad/wiki/How-to-use-Doodad#ec2-via-docker)).
 
 Before trying to launch an ec2 job, it is helpful to test your configuration locally through docker.
 ```python
