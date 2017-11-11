@@ -70,6 +70,7 @@ Finally, we can run our experiments on ec2!
 ```python
 SWEEPER.run_sweep_ec2(example_function, sweep_params, 
                       bucket_name='doodad.bucket', 
+                      s3_log_name='my_example_run',
                       region='us-east-2', 
                       instance_type='c4.large',
                       repeat=1)
