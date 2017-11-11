@@ -1,6 +1,6 @@
 This page covers the hyperparameter sweeper interface (which is a wrapper around normal doodad interface).
 
-# Repository Setup
+# Setup
 
 The first step is to set up a Sweeper object for your code repository. This mainly requires pointing doodad to all code dependencies, and needs to be reimplemented for each project.
 
