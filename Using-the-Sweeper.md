@@ -47,7 +47,7 @@ sweep_params = {
 SWEEPER.run_sweep_serial(example_function, sweep_params, repeat=1)
 ```
 
-We can also run this experiment in parallel locally.
+We can also run this experiment in parallel locally using python's `multiprocessing` module. (Be careful for things that cannot be pickled).
 ```python
 SWEEPER.run_sweep_parallel(example_function, sweep_params, repeat=1)
 ```
