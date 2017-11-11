@@ -1,3 +1,5 @@
+This page covers how to use the low-level interface for doodad. For a simple interface to quickly launch hyperparameter sweeps, see the [sweeper](https://github.com/justinjfu/doodad/wiki/Using-the-Sweeper) page.
+
 # Table of Contents
 1. [Launch Modes](#launch-modes)
 2. [Input and Output Data](#input-and-output-data)
