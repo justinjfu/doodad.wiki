@@ -19,6 +19,7 @@ MOUNTS = [
 SWEEPER = DoodadSweeper(mounts=MOUNTS,
                         docker_img='dementrock/rllab3_shared',
                         docker_output_dir='/data',
+                        local_output_dir='data/docker_test_run',
 )
 ```
 
@@ -65,7 +66,7 @@ Your output should look similar to:
 # Running sweeps on docker (EC2)
 If you want to use EC2, make sure you run the setup script first (see the [tutorial](https://github.com/justinjfu/doodad/wiki/How-to-use-Doodad#ec2-via-docker)).
 
-Before trying to launch an ec2 job, it is helpful to test your configuration locally through docker.
+Before trying to launch an ec2 job, it is helpful to test your configuration locally through docker. Make sure that if you have output files (such as logs), they appear in the `local_output_dir` folder.
 ```python
 SWEEPER.run_test_docker(example_function, sweep_params, repeat=1)
 ```
