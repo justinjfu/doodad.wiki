@@ -80,4 +80,4 @@ SWEEPER.run_sweep_ec2(example_function, sweep_params,
                       repeat=1)
 ```
 
-To pull your logs from S3, you can use the `pull_s3_logs.py` script located in the scripts folder.
+To pull your logs from S3, you can use the `pull_s3_logs.py` script located in the scripts folder, or the `aws s3 sync` command (part of aws-cli).
