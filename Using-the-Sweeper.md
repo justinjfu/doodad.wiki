@@ -79,3 +79,5 @@ SWEEPER.run_sweep_ec2(example_function, sweep_params,
                       instance_type='c4.large',
                       repeat=1)
 ```
+
+To pull your logs from S3, you can use the `pull_s3_logs.py` script located in the scripts folder.
