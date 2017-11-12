@@ -1,4 +1,4 @@
-This page covers the hyperparameter sweeper interface (which is a wrapper around normal doodad interface).
+This page covers the hyperparameter sweeper interface (which is a wrapper around normal doodad interface). At the moment this only supports grid searches.
 
 # Setup
 
