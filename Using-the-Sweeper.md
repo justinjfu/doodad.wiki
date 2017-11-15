@@ -74,7 +74,7 @@ SWEEPER.run_test_docker(example_function, sweep_params, repeat=1)
 Finally, we can run our experiments on ec2!
 ```python
 SWEEPER.run_sweep_ec2(example_function, sweep_params, 
-                      bucket_name='doodad.bucket', 
+                      bucket_name='my.bucket.name.here', 
                       s3_log_name='my_example_run',
                       region='us-east-2', 
                       instance_type='c4.large',
@@ -82,3 +82,19 @@ SWEEPER.run_sweep_ec2(example_function, sweep_params,
 ```
 
 To pull your logs from S3, you can use the `pull_s3_logs.py` script located in the scripts folder, or the `aws s3 sync` command (part of aws-cli).
+
+# Custom Sweeps (not grid search) and Single Runs
+
+WARNING: Not tested yet.
+
+By default, the sweeper object performs a grid search over parameters given. Depending on your use case, you may want to implement a custom sweep scheme or simply run an experiment once.
+
+The sweeper object has methods which call a function once (by providing the function and arguments).
+
+```python
+# EC2 docker
+SWEEPER.run_single_ec2(run_method, kwargs, bucket_name)
+
+# Local docker
+SWEEPER.run_single_docker(run_method, kwargs)
+```
