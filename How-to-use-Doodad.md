@@ -63,6 +63,29 @@ Output files will be stored on S3 under the folder `s3://<bucket_name>/doodad/lo
 
 EC2 instance types can be found [here](https://aws.amazon.com/ec2/instance-types/) and spot prices [here](https://aws.amazon.com/ec2/spot/pricing/). Generally, the `c4` instances offer good performance, adequate memory, and good price.
 
+
+## GCP (via Docker)
+
+Currently there is no automated setup script for GCP. You will have to follow these instructions here:
+- https://cloud.google.com/sdk/docs/quickstart-debian-ubuntu
+- https://cloud.google.com/compute/docs/tutorials/python-guide
+- https://cloud.google.com/storage/docs/reference/libraries#client-libraries-install-python
+
+Next, you will need to create a GCE image with docker installed. You can do this by creating a new instance, SSH-ing into the instance and doing a manual docker install. Then, stop the instance and create an image using the GCP console. 
+
+```python
+doodad.mode.GCPDocker(
+    image=[str:'ubuntu:16.04'], # Docker image
+    zone=[str:'us-west1-a'],  # GCP zone
+    instance_type=[str:'n1-standard-2'],  # GCP instance type
+    image_name=[str:'ubuntu-1804-docker'], # GCP image name
+    image_project=[str:'justinfu-qlearning'], # GCP image project
+    gcp_log_prefix=[str:'experiment'], # Folder to store log files under
+    terminate=[bool:True],  # Whether to terminate on finishing job
+)
+```
+Output files will be stored on Google cloud storage under the folder `gs://<bucket_name>/doodad/logs/<s3_log_prefix>/XXXXX`
+
 # Input and output data
 All input and output data is handled by mount objects.
 
