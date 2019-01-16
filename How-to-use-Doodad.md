@@ -35,7 +35,9 @@ doodad.mode.SSHDocker(
 ```
 This mode launches scripts inside a remote docker instance, using the specified docker image. Docker must be installed on the *host* machine for this to work.
 
-The recommended way to specify credentials is to point to an identity file, i.e.:
+The recommended way to specify credentials is to point toNext, you will need to create a GCE image with docker installed. You can do this by creating a new instance, SSH-ing into the instance and doing a manual docker install. Add your user to the docker group with "sudo usermod -aG docker ", then do a reboot with "sudo reboot" to update the user info. Finally, stop the instance and create an image using the GCP console.
+
+ an identity file, i.e.:
 ```python
 credentials = doodad.ssh.SSHCredentials(
     hostname=[str],
@@ -71,7 +73,7 @@ Currently there is no automated setup script for GCP. You will have to follow th
 - https://cloud.google.com/compute/docs/tutorials/python-guide
 - https://cloud.google.com/storage/docs/reference/libraries#client-libraries-install-python
 
-Next, you will need to create a GCE image with docker installed. You can do this by creating a new instance, SSH-ing into the instance and doing a manual docker install. Add your user to the docker group with "sudo usermod -aG docker <username>", then do a reboot with "sudo reboot" to update the user info. Finally, stop the instance and create an image using the GCP console. 
+Next, you will need to create a GCE image with docker installed. You can do this by creating a new instance, SSH-ing into the instance and doing a manual docker install. Add your user to the docker group with "sudo usermod -aG docker your_username", then do a reboot with "sudo reboot" to update the user info. Finally, stop the instance and create an image using the GCP console. 
 
 ```python
 doodad.mode.GCPDocker(
