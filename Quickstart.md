@@ -91,7 +91,7 @@ This script will write 'hello123' into the text file testing_dir/secret.txt.
 When running remotely, you will need to use either MountGCP or MountS3 instead of MountLocal in order to sync to cloud storage services. Again, see the [documentation](https://github.com/justinjfu/doodad/wiki/Detailed-Documentation#input-and-output-data) for more details.
 
 # Remote Workflow
-In order to launch jobs remotely, we need to specify a _launch mode_. Our previous examples have been using the local run mode, `mode.LocalMode()` by default. A standard workflow is to use LocalMode to verify your code works locally, before running remotely..
+In order to launch jobs remotely, we need to specify a _launch mode_. Our previous examples have been using the local run mode, `mode.LocalMode()` by default. 
 
 Let's take our example from the previous section. To run a job remotely, we simply need to pass in the appropriate launch mode.
 ```python
@@ -121,3 +121,7 @@ launch_api.run_command(
     mode=gcp_mode,
 )
 ```
+
+A good workflow is to first test your code locally, before launching jobs on remote services (and potentially incurring charges):
+1) Launch your code with mode.LocalMode()
+2) Launch your code with the appropriate remote service. 
