@@ -3,7 +3,6 @@
 1. [Launch Modes](#launch-modes)
 2. [Input and Output Data](#input-and-output-data)
 3. [Launching a job](#launching-a-job)
-4. [Script Arguments](#script-arguments)
 
 # Launch Modes
 The launch mode specifies *where* to run a job. There are currently 4 modes available.
