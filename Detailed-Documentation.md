@@ -33,6 +33,9 @@ credentials = doodad.credentials.ssh.SSHCredentials(
 ```
 
 ## EC2
+```diff
+- EC2 support is currently under construction. Please use the old version of doodad (v0.2 branch) if you need to use EC2.
+```
 
 EC2 is supported via spot instances.
 
@@ -129,7 +132,7 @@ doodad.mount.MountGCP(
     mount_point=[str],  # Directory visible to the running job.
 )
 ```
-The contents of this folder will by synced to `gs://<bucket_name>/<gcp_log_path>/<gcp_path>`, where the bucket and log paths are specified from the launch mode.
+The contents of this folder will by synced to `gs://<bucket_name>/<gcp_log_path>/logs/<gcp_path>`, where the bucket and log paths are specified from the launch mode.
 
 To pull all results for an experiment, you can use the following gsutil command:
 ```bash
