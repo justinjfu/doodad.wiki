@@ -90,6 +90,11 @@ This script will write 'hello123' into the text file testing_dir/secret.txt.
 
 When running remotely, you will need to use either MountGCP or MountS3 instead of MountLocal in order to sync to cloud storage services. Again, see the [documentation](https://github.com/justinjfu/doodad/wiki/Detailed-Documentation#input-and-output-data) for more details.
 
+# Script arguments
+Command-line arguments can be passed into the script, by passing in `cli_args` to the `launch_api.run_command` or `launch_api.run_python` functions. `cli_args` should be formatted as a string, for example: `'--arg1 10 --arg2'`. Some basic [hyperparameter sweeping](https://github.com/justinjfu/doodad/wiki/Hyperparameter-Sweeper) functionality can be performed on top of command-line arguments.
+
+The `argparse` module in python is recommended for retrieving arguments inside the script.
+
 # Remote Workflow
 In order to launch jobs remotely, we need to specify a _launch mode_. Our previous examples have been using the local run mode, `mode.LocalMode()` by default. 
 
@@ -118,7 +123,7 @@ launch_api.run_command(
 launch_api.run_command(
     command='cat ./mymount/secret.txt',
     mounts=[mnt],
-    mode=gcp_mode,
+    mode=gcp_mode
 )
 ```
 
