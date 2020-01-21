@@ -3,8 +3,9 @@ This page covers simple examples for getting started with Doodad. For more detai
 # Table of Contents
 1. [Hello World](#hello-world)
 2. [Adding Dependencies](#adding-dependencies)
-2. [Retrieving Output](#retrieving-output)
-3. [Remote Workflow](#remote-workflow)
+3. [Retrieving Output](#retrieving-output)
+4. [Script Arguments](#script-arguments)
+5. [Remote Workflow](#remote-workflow)
 
 # Hello World
 
