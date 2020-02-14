@@ -57,12 +57,7 @@ EC2 instance types can be found [here](https://aws.amazon.com/ec2/instance-types
 
 ## GCP
 
-Currently there is no automated setup script for GCP. You will have to follow these instructions here:
-- https://cloud.google.com/sdk/docs/quickstart-debian-ubuntu
-- https://cloud.google.com/compute/docs/tutorials/python-guide
-- https://cloud.google.com/storage/docs/reference/libraries#client-libraries-install-python
-
-Next, you will need to create a GCE image with docker installed. You can do this by creating a new instance, SSH-ing into the instance and doing a manual docker install. Add your user to the docker group with "sudo usermod -aG docker your_username", then do a reboot with "sudo reboot" to update the user info. Finally, stop the instance and create an image using the GCP console. 
+Currently there is no automated setup script for GCP. You will have to follow the [setup instructions](https://github.com/justinjfu/doodad/wiki/Setting-Up-GCP).
 
 ```python
 doodad.mode.GCPDocker(
@@ -72,9 +67,14 @@ doodad.mode.GCPDocker(
     image_project=[str:'your-project'], # GCP image project
     gcp_log_path=[str:'experiment'], # Folder to store log files under
     terminate_on_end=[bool:True],  # Whether to terminate on finishing job
+    use_gpu=[bool:False], # Whether to use GPUs
+    gpu_model=[str:'nvidia-tesla-t4'], # GPU type
+    num_gpu=[int:1] # Number of GPUs to use
 )
 ```
 Output files will be stored on Google cloud storage under the folder `gs://<bucket_name>/<gcp_log_path>/XXXXX`
+
+The GPU model must be one of the models listed on the [Google cloud website](https://cloud.google.com/compute/docs/gpus/). Additionally, the docker image must have the nvidia container extension for docker installed. See the GCP setup instructions for more details.
 
 # Input and output data
 All input and output data is handled by mount objects.
