@@ -33,13 +33,9 @@ credentials = doodad.credentials.ssh.SSHCredentials(
 ```
 
 ## EC2
-```diff
-- EC2 support is currently under construction. Please use the old version of doodad (v0.2 branch) if you need to use EC2.
-```
-
 EC2 is supported via spot instances.
 
-The easiest way to set up EC2 is to use the `scripts/setup_ec2.py` file and use the `EC2AutoconfigDocker` constructor (Use the `EC2SpotDocker` class to customize AWS specific details):
+The easiest way to set up EC2 is to use the `scripts/setup_ec2.py` file ([detailed instructions](https://github.com/justinjfu/doodad/wiki/Setting-Up-GCP)) and use the `EC2AutoconfigDocker` constructor (Use the `EC2Mode` class to fill in AWS arguments manually):
 ```python
 doodad.mode.EC2Autoconfig(
     s3_log_path=[str], # Folder to store log files under, under root directory of bucket
