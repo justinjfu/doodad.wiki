@@ -1,5 +1,6 @@
-Run the included setup script
+Initial setup
 ---
+The EC2 setup code is based on RLLAB, and the instructions for setting up your AWS account are located here: https://rllab.readthedocs.io/en/latest/user/cluster.html
 
 To begin with setting up AWS, first set the `$DOODAD_S3_BUCKET` environment variable, then run:
 ```
