@@ -18,7 +18,7 @@ sudo ./awscli-bundle/install -i /usr/local/aws -b /usr/local/bin/aws
 
 Create an AMI image
 ---
-In order to use doodad, the AMI image should be an Ubuntu image with awscli and docker installed. A list of pre-built images can be found [here](https://github.com/justinjfu/doodad/wiki/AMI-Images)
+In order to use doodad, the AMI image should be an Ubuntu image with awscli and docker installed. A list of pre-built images can be found [here](https://github.com/justinjfu/doodad/wiki/AMI-Images).
 
 You can create an image by creating an EC2 instance, installing docker and awscli, and creating a "snapshot". Detailed instructions are [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html).
 
